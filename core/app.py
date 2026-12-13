@@ -25,6 +25,8 @@ import memory
 import patient_context
 from intelligence import select_specialist, specialist_instructions
 from llm_provider import generate as generate_llm, ModelProviderError
+import knowledge_client
+from citation_grounding import check_citation_grounding
 
 MIN_SCORE = 0.78
 EMBEDDING_MODEL = os.getenv("NEURONOX_EMBEDDING_MODEL", DEFAULT_EMBEDDING_MODEL)
@@ -86,6 +88,13 @@ def log(row):
 
 
 def retrieve(q, k=4):
+    if knowledge_client.knowledge_api_url():
+        try:
+            docs, api_score = knowledge_client.search_knowledge(q, k=k)
+            if docs:
+                return docs, api_score if api_score >= 0 else 1.0
+        except knowledge_client.KnowledgeAPIError:
+            pass
     return rag_retrieve(q, vectors, chunks, embedder, bonus, k)
 
 
@@ -149,6 +158,7 @@ def chat(body: ChatIn, user=Depends(current_user), conn=Depends(get_conn)):
             "conversation_id": conv_id}
 
     reply = DRAFT_NOTICE + "\n\n" + reply + "\n\n" + DISCLAIMER
+    grounding = check_citation_grounding(reply, docs)
     sources = sorted({d["source"] for d in docs}) if not weak else []
     source_details = []
     if not weak:
@@ -167,6 +177,7 @@ def chat(body: ChatIn, user=Depends(current_user), conn=Depends(get_conn)):
     return {"id": cid, "reply": reply, "sources": sources, "source_details": source_details, "emergency": False, "specialist": specialist.key, "patient_context_used": memory_count,
             "clinical_review": build_clinical_review(docs, score, MIN_SCORE),
             "evidence_citations": evidence_citations(docs) if not weak else [],
+            "citation_grounding": grounding if not weak else check_citation_grounding("", []),
             "conversation_id": conv_id}
 
 

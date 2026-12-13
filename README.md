@@ -61,3 +61,10 @@ Country-specific knowledge, emergency pathways and professional roles should be 
 6. Run a limited controlled beta with qualified clinicians and no unsupported public medical claims.
 
 The current repository is a strong prototype foundation, but source documents are not yet bundled or verified. The Core and Knowledge APIs are also not yet connected. These are the highest-priority engineering and governance tasks before public medical use.
+
+## Implemented integration addons
+
+- Core can retrieve evidence from the governed Knowledge REST API through `NEURONOX_KNOWLEDGE_API_URL` and fall back to the local verified RAG index.
+- The Knowledge API remains restricted to sources that are approved, ingested, licensed and clinically reviewed.
+- Chat responses now expose conservative lexical citation-grounding metadata alongside source and provenance details.
+- The existing licence-gated downloader preserves checksums, licence snapshots, provenance JSON and refuses overwrite or unapproved downloads.

@@ -61,7 +61,7 @@ class Plugins(unittest.TestCase):
                 env.sync()
                 self.assertEqual(registry.get_source(env.conn, "test-de-book")["country"], "Germany")
                 path = get_plugin("Germany").storage_dir(env.settings.knowledge_root, "nurse", "x")
-                self.assertTrue(str(path).endswith("Germany/nurse/x"))
+                self.assertEqual(path.parts[-3:], ("Germany", "nurse", "x"))
             finally:
                 env.close()
         finally:

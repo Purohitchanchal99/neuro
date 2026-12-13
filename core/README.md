@@ -144,10 +144,13 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 
 Open `http://127.0.0.1:8000`. Local development emails are visible at `/auth/dev-outbox` from the same computer. This is a test outbox, not delivery to a real inbox.
 
-To enable RAG, install and start Ollama separately, pull a model (for example `ollama pull qwen2.5:7b`), put only licensed/permissioned documents under `knowledge/`, then run `python ingest.py`. The embedding model is downloaded by `sentence-transformers` on first index build/use. Set `NEURONOX_EMBEDDING_MODEL` to the same model for ingestion and app startup. If upgrading a Step 4.2 index, rebuild it with `python ingest.py`; older manifests are intentionally rejected. If there is no built index, the app serves account and emergency-safety flows but deliberately refuses non-emergency health answers. If an index exists but `sentence-transformers` is missing, startup stops with an actionable error.
+To enable RAG, install and start Ollama separately, pull a model (for example `ollama pull qwen2.5:7b`), put only licensed/permissioned documents under `knowledge/`, then run `python ingest.py`. The embedding model is downloaded by `sentence-transformers` on first index build/use. Set `NEURONOX_EMBEDDING_MODEL` to the same model for ingestion and app startup.
 
-**Note:** `.env.example` is a reference only. This project does not automatically load `.env` files; set environment variables in the shell or use a properly configured secret manager.
+## Separate governed Knowledge API integration
 
+Start the Knowledge service on its private/local interface, then set `NEURONOX_KNOWLEDGE_API_URL=http://127.0.0.1:8780` before starting Core. Core will first retrieve approved, ingested pages from `/v1/search` and `/v1/sources/{source_id}/pages/{page_no}`. If the API is unavailable or returns no usable evidence, Core falls back to its separately built local RAG index. It never bypasses fail-closed source, licence or approval checks.
+
+Successful chat replies include `source_details`, `evidence_citations`, and `citation_grounding`. The grounding field is only a conservative lexical support check; it does not prove clinical correctness and is not a clinician approval.
 
 ## Step 4.2 — Knowledge repository controls
 - `source_registry.py` maintains `knowledge/sources.json`; registration defaults to `pending` and `commercial_use=unknown`.
