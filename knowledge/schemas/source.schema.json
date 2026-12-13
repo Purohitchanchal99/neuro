@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "neuronox-knowledge/source.schema.json",
+  "title": "Neuronox knowledge source (catalog entry)",
+  "type": "object",
+  "required": [
+    "source_id",
+    "country",
+    "profession",
+    "title",
+    "resource_type",
+    "permission_status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,79}$"
+    },
+    "country": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profession": {
+      "type": "string",
+      "enum": [
+        "general_physician",
+        "specialist_doctor",
+        "ophthalmologist",
+        "optometrist",
+        "dietitian",
+        "clinical_nutritionist",
+        "dentist",
+        "nurse",
+        "physiotherapist",
+        "pharmacist",
+        "shared"
+      ]
+    },
+    "applicable_professions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "general_physician",
+          "specialist_doctor",
+          "ophthalmologist",
+          "optometrist",
+          "dietitian",
+          "clinical_nutritionist",
+          "dentist",
+          "nurse",
+          "physiotherapist",
+          "pharmacist"
+        ]
+      }
+    },
+    "specialty": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "subject": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publisher": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "edition": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publication_year": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "source_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "download_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "filename": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "resource_type": {
+      "type": "string",
+      "enum": [
+        "textbook",
+        "guideline",
+        "curriculum",
+        "dataset",
+        "educational_page",
+        "drug_label",
+        "research_article",
+        "other"
+      ]
+    },
+    "language": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "licence": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "licence_url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "free_to_read": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "commercial_use_allowed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "AI_ingestion_allowed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "redistribution_allowed": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "attribution_required": {
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "attribution_text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "permission_status": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "UNASSESSED"
+      ]
+    },
+    "licence_verified": {
+      "type": "boolean"
+    },
+    "licence_verified_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "verification_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "licence_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "licence_snapshot_path": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "licence_snapshot_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_verified": {
+      "type": "boolean"
+    },
+    "source_verified_by": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clinical_review_status": {
+      "type": "string",
+      "enum": [
+        "not_reviewed",
+        "in_review",
+        "reviewed",
+        "rejected"
+      ]
+    },
+    "clinical_reviewer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "clinical_review_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "approved_for_retrieval": {
+      "type": "boolean"
+    },
+    "expected_checksum_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "catalog_notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "additionalProperties": false
+}

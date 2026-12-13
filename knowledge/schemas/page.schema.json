@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "neuronox-knowledge/page.schema.json",
+  "title": "Page text with citation",
+  "type": "object",
+  "required": [
+    "text",
+    "citation",
+    "notice"
+  ],
+  "properties": {
+    "text": {
+      "type": "string"
+    },
+    "notice": {
+      "type": "string"
+    },
+    "citation": {
+      "$ref": "#/$defs/citation"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "citation": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "title",
+        "country",
+        "profession",
+        "classification",
+        "licence",
+        "page_number",
+        "checksum_sha256",
+        "review_status"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "author": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_year": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "source_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "country": {
+          "type": "string"
+        },
+        "profession": {
+          "type": "string"
+        },
+        "classification": {
+          "type": "string"
+        },
+        "specialty": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subject": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "licence_url": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "attribution_required": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "attribution_text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page_label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "chapter": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "section": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checksum_sha256": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "review_status": {
+          "type": "object",
+          "required": [
+            "source_verified",
+            "licence_verified",
+            "clinical_review_status",
+            "approved_for_retrieval"
+          ],
+          "properties": {
+            "source_verified": {
+              "type": "boolean"
+            },
+            "licence_verified": {
+              "type": "boolean"
+            },
+            "clinical_review_status": {
+              "type": "string",
+              "enum": [
+                "not_reviewed",
+                "in_review",
+                "reviewed",
+                "rejected"
+              ]
+            },
+            "approved_for_retrieval": {
+              "type": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}
