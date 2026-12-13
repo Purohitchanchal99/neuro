@@ -42,3 +42,22 @@ python -m unittest discover -s tests -v
 ```
 
 Knowledge's `pytest` suite is an optional additional check if pytest is installed.
+
+## Product vision
+
+Neuronox is designed as a governed medical guidance and care-navigation assistant for patients who cannot immediately reach a doctor. It should help people understand health information, prepare for care and navigate to qualified professionals. It augments clinicians and must not replace them, diagnose by authority, prescribe medicines or provide unsupervised treatment.
+
+The recommended first MVP is an India-first **Medical Guide** focused on report and term education, consultation preparation and safe escalation. It should use only permissioned, clinically reviewed sources and return page-level citations. Diagnosis, prescriptions and therapeutic diets remain outside the MVP until separate evidence, governance and clinical workflows are established.
+
+Country-specific knowledge, emergency pathways and professional roles should be maintained as independent packs rather than copied assumptions. The detailed build sequence is in `MVP_IMPLEMENTATION_PLAN.md`; the existing feature goals are in `core/NEURONOX_VISION_ROADMAP.md`.
+
+## What is implementable next
+
+1. Connect Core chat to the Knowledge REST API and add a tested citation-validation layer.
+2. Register and ingest a small, legally cleared India source set.
+3. Add English, Hindi and Hinglish clinician-authored evaluation sets.
+4. Expand emergency/crisis escalation and abstention tests.
+5. Add a clinician review workflow for approved responses.
+6. Run a limited controlled beta with qualified clinicians and no unsupported public medical claims.
+
+The current repository is a strong prototype foundation, but source documents are not yet bundled or verified. The Core and Knowledge APIs are also not yet connected. These are the highest-priority engineering and governance tasks before public medical use.
