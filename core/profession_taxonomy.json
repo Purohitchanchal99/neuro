@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "design_rule": "Partition by country first, then profession, then specialty/subject. Keep clinical scope and credential labels country-specific; do not equate similarly named roles across jurisdictions.",
+  "countries": {
+    "IN": {
+      "country": "India",
+      "professions": {
+        "doctor_mbbs": {
+          "display_name": "Medical Doctor (MBBS/physician)",
+          "regulatory_context": "NMC / State Medical Councils; verify current registration",
+          "specialties": [
+            "General Medicine",
+            "Emergency Medicine",
+            "Paediatrics",
+            "Obstetrics and Gynaecology",
+            "General Surgery",
+            "Orthopaedics",
+            "Dermatology",
+            "Psychiatry",
+            "Respiratory Medicine",
+            "ENT",
+            "Ophthalmology",
+            "Anaesthesiology",
+            "Radiodiagnosis",
+            "Pathology",
+            "Microbiology",
+            "Pharmacology",
+            "Community Medicine",
+            "Forensic Medicine"
+          ],
+          "curriculum_source_ids": [
+            "in-nmc-cbme-2024"
+          ]
+        },
+        "ophthalmologist": {
+          "display_name": "Ophthalmologist (medical doctor eye specialist)",
+          "scope_note": "Medical doctor specialist; keep separate from optometrist and ophthalmic technician.",
+          "subjects": [
+            "Ocular Anatomy and Physiology",
+            "Eye Examination",
+            "Cornea and External Disease",
+            "Cataract and Lens",
+            "Glaucoma",
+            "Retina and Vitreous",
+            "Neuro-Ophthalmology",
+            "Paediatric Ophthalmology",
+            "Ocular Inflammation",
+            "Ocular Oncology",
+            "Oculoplasty",
+            "Ocular Trauma",
+            "Community Ophthalmology"
+          ],
+          "curriculum_source_ids": [
+            "in-nmc-cbme-2024"
+          ]
+        },
+        "optometrist": {
+          "display_name": "Optometrist (allied health profession)",
+          "scope_note": "Distinct from ophthalmologist; professional scope and registration must follow current Indian law and NCAHP rules.",
+          "subjects": [
+            "Optics",
+            "Visual Optics",
+            "Ocular Anatomy and Physiology",
+            "Refraction",
+            "Binocular Vision",
+            "Contact Lenses",
+            "Low Vision",
+            "Clinical Optometry",
+            "Ocular Disease Recognition",
+            "Community Eye Health"
+          ],
+          "curriculum_source_ids": [
+            "in-ncahp-optometry-curriculum-2025"
+          ]
+        },
+        "dietitian_nutritionist": {
+          "display_name": "Dietitian / Nutritionist",
+          "scope_note": "Store Dietician, Clinical Dietician, Food Service Dietician, Nutritionist and Public Health/Sports Nutritionist as distinct sub-roles where qualifications support them.",
+          "subjects": [
+            "Human Nutrition",
+            "Food Science and Food Safety",
+            "Nutritional Biochemistry",
+            "Life-Cycle Nutrition",
+            "Nutrition Assessment",
+            "Community/Public Health Nutrition",
+            "Dietetics and Counselling",
+            "Therapeutic Diets",
+            "Medical Nutrition Therapy",
+            "Clinical Nutrition",
+            "Hospital Food Service",
+            "Menu Planning",
+            "Nutrition Epidemiology",
+            "Professional Ethics",
+            "Supervised Clinical Practice"
+          ],
+          "curriculum_source_ids": [
+            "in-ncahp-nutrition-dietetics-curriculum-2025",
+            "in-ugc-home-science-locf-2020",
+            "in-ignou-bpvc-101-food-science",
+            "in-ignou-concept-of-nutrition-2025"
+          ]
+        },
+        "dentist": {
+          "display_name": "Dentist (BDS/MDS)",
+          "specialties": [
+            "Oral Medicine and Radiology",
+            "Oral and Maxillofacial Surgery",
+            "Periodontology",
+            "Orthodontics",
+            "Prosthodontics",
+            "Conservative Dentistry and Endodontics",
+            "Paediatric Dentistry",
+            "Oral Pathology",
+            "Public Health Dentistry"
+          ],
+          "curriculum_source_ids": []
+        },
+        "nurse": {
+          "display_name": "Nurse",
+          "specialties": [
+            "Fundamentals of Nursing",
+            "Medical-Surgical Nursing",
+            "Community Health Nursing",
+            "Paediatric Nursing",
+            "Obstetric and Gynaecological Nursing",
+            "Mental Health Nursing",
+            "Critical Care",
+            "Emergency Nursing"
+          ],
+          "curriculum_source_ids": []
+        },
+        "physiotherapist": {
+          "display_name": "Physiotherapist",
+          "specialties": [
+            "Musculoskeletal Physiotherapy",
+            "Neurological Physiotherapy",
+            "Cardiorespiratory Physiotherapy",
+            "Paediatric Physiotherapy",
+            "Community Rehabilitation",
+            "Sports Physiotherapy"
+          ],
+          "curriculum_source_ids": []
+        }
+      }
+    },
+    "US": {
+      "country": "United States",
+      "professions": {
+        "physician_md_do": {
+          "display_name": "Physician (MD/DO)",
+          "regulatory_context": "State medical boards; map to US training and scope rather than Indian MBBS assumptions.",
+          "specialties": [
+            "Internal Medicine",
+            "Family Medicine",
+            "Emergency Medicine",
+            "Paediatrics",
+            "General Surgery",
+            "Obstetrics and Gynecology",
+            "Psychiatry",
+            "Dermatology",
+            "Neurology",
+            "Cardiology",
+            "Pulmonology",
+            "Pathology",
+            "Radiology",
+            "Anesthesiology",
+            "Preventive Medicine"
+          ]
+        },
+        "ophthalmologist": {
+          "display_name": "Ophthalmologist (MD/DO eye physician)",
+          "scope_note": "Medical doctor; keep separate from optometrist and ophthalmic technician.",
+          "subjects": [
+            "Ocular Anatomy and Physiology",
+            "Comprehensive Eye Exam",
+            "Cornea",
+            "Cataract",
+            "Glaucoma",
+            "Retina",
+            "Neuro-Ophthalmology",
+            "Paediatric Ophthalmology",
+            "Uveitis",
+            "Oculoplastics",
+            "Ocular Oncology",
+            "Ocular Trauma"
+          ],
+          "candidate_sources": [
+            "us-webvision-retina",
+            "us-ophthobook"
+          ]
+        },
+        "optometrist": {
+          "display_name": "Optometrist (OD)",
+          "scope_note": "Separate professional degree and state-regulated scope; not equivalent to ophthalmologist.",
+          "subjects": [
+            "Optometry",
+            "Refraction",
+            "Binocular Vision",
+            "Contact Lenses",
+            "Ocular Disease",
+            "Low Vision",
+            "Primary Eye Care"
+          ]
+        },
+        "registered_dietitian_nutritionist": {
+          "display_name": "Registered Dietitian Nutritionist (RDN)",
+          "scope_note": "Use credential-specific labels; do not treat general nutrition coach as an RDN.",
+          "subjects": [
+            "Food and Nutrition Science",
+            "Nutrition Assessment",
+            "Medical Nutrition Therapy",
+            "Clinical Dietetics",
+            "Community Nutrition",
+            "Food Service Systems",
+            "Counselling",
+            "Research and Evidence-Based Practice"
+          ],
+          "candidate_sources": [
+            "usda-fooddata-central-foundation-foods-2026-10"
+          ]
+        },
+        "nurse": {
+          "display_name": "Registered Nurse / Advanced Practice Nurse",
+          "specialties": [
+            "Fundamentals",
+            "Medical-Surgical",
+            "Emergency",
+            "Critical Care",
+            "Paediatrics",
+            "Maternal-Newborn",
+            "Psychiatric-Mental Health",
+            "Community Health"
+          ]
+        },
+        "dentist": {
+          "display_name": "Dentist (DDS/DMD)",
+          "specialties": [
+            "General Dentistry",
+            "Endodontics",
+            "Periodontics",
+            "Orthodontics",
+            "Oral and Maxillofacial Surgery",
+            "Paediatric Dentistry",
+            "Prosthodontics"
+          ]
+        }
+      }
+    }
+  },
+  "future_country_packs": [
+    "United Kingdom",
+    "Canada",
+    "Australia",
+    "European Union"
+  ],
+  "clinical_guardrails": [
+    "A profession folder is a knowledge-routing label, not a licence to practise.",
+    "Patient-facing answers require current jurisdiction-specific clinician-approved sources.",
+    "Do not infer clinician credential or scope from a folder name.",
+    "No autonomous diagnosis, prescribing or dosing in this MVP."
+  ]
+}

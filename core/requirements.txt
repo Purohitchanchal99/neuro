@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+requests
+numpy
+pypdf
+sentence-transformers
+pytesseract
+Pillow
+cryptography>=42.0,<51

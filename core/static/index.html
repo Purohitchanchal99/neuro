@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neuronox</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#f4f6f8;display:flex;flex-direction:column;height:100vh}
+header{background:#0f766e;color:#fff;padding:12px 16px;font-weight:600}
+#log{flex:1;overflow-y:auto;padding:12px}
+.m{max-width:85%;padding:10px 12px;margin:6px 0;border-radius:12px;white-space:pre-wrap;line-height:1.4}
+.u{background:#0f766e;color:#fff;margin-left:auto}
+.b{background:#fff;border:1px solid #dde3e8}
+.e{background:#fee2e2;border-color:#ef4444}
+.s{font-size:12px;color:#64748b;margin-top:6px}
+.fb button{border:0;background:none;font-size:16px;cursor:pointer}
+form{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #dde3e8}
+input{flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px}
+form button{padding:0 18px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px}
+#auth{position:fixed;inset:0;background:#f4f6f8;display:flex;align-items:center;justify-content:center;z-index:5}#auth[hidden]{display:none}#box{background:#fff;padding:20px;border-radius:14px;width:min(360px,92vw);display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 18px #0001}#box input{flex:none}#box button{padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px}#box button.alt{background:#e2e8f0;color:#0f172a}#amsg{color:#b91c1c;font-size:14px;min-height:18px}header button{float:right;background:#ffffff33;color:#fff;border:0;border-radius:8px;padding:4px 10px}
+</style></head><body>
+<header>Neuronox <small>(MVP, doctor ka replacement nahi)</small><button id="lo" hidden>Logout</button><button id="mdb" hidden>My data</button><button id="ve" hidden>Verify email</button></header>
+<div id="auth" hidden><div id="box"><b>Neuronox login</b><input id="aem" type="email" placeholder="Email" autocomplete="username"><input id="apw" type="password" placeholder="Password (min 10 characters)" autocomplete="current-password"><div id="amsg"></div><button id="li">Login</button><button id="rg" class="alt">Create account</button><button id="fp" class="alt">Forgot password</button></div></div>
+<div id="log"></div>
+<form id="f"><input id="q" placeholder="Apni problem likhiye..." autocomplete="off"><button>Bhejo</button></form>
+<script>
+const log=document.getElementById("log"),q=document.getElementById("q");let hist=[],convId=null;
+function add(text,cls,extra){const d=document.createElement("div");d.className="m "+cls;d.textContent=text;if(extra)d.appendChild(extra);log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function fb(id){const s=document.createElement("div");s.className="fb s";
+for(const [e,r] of [["👍","good"],["👎","bad"]]){const b=document.createElement("button");b.textContent=e;
+b.onclick=async()=>{let c="";if(r==="bad")c=prompt("Doctor comment (optional):")||"";
+await fetch("/feedback",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,rating:r,doctor_comment:c})});s.textContent="Feedback saved"};s.appendChild(b)}return s}
+document.getElementById("f").onsubmit=async e=>{e.preventDefault();const t=q.value.trim();if(!t)return;q.value="";
+add(t,"u");const w=add("...","b");
+const r=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:t,history:hist,conversation_id:convId})});
+if(r.status===401){w.remove();showAuth("Please log in again.");return}
+if(!r.ok){w.remove();add("Something went wrong. Please try again.","b e");return}
+const d=await r.json();w.remove();if(d.conversation_id)convId=d.conversation_id;
+const x=document.createElement("div");
+if(d.sources&&d.sources.length){const s=document.createElement("div");s.className="s";s.textContent="Sources: "+d.sources.join(", ");x.appendChild(s)}
+if(d.id)x.appendChild(fb(d.id));
+add(d.reply,d.emergency?"b e":"b",x);
+hist.push({role:"user",content:t},{role:"assistant",content:d.reply})};
+const authEl=document.getElementById("auth"),amsg=document.getElementById("amsg"),lo=document.getElementById("lo"),aem=document.getElementById("aem"),apw=document.getElementById("apw"),ve=document.getElementById("ve");
+function showAuth(m){amsg.textContent=m||"";authEl.hidden=false;lo.hidden=true;document.getElementById("mdb").hidden=true;ve.hidden=true;const o=document.getElementById("md");if(o)o.hidden=true;convId=null;hist=[];log.textContent=""}
+async function showApp(){authEl.hidden=true;lo.hidden=false;document.getElementById("mdb").hidden=false;amsg.textContent="";const r=await fetch("/auth/me");if(r.ok){const d=await r.json();ve.hidden=!!(d.user&&d.user.email_verified);if(!ve.hidden)add("Please verify your email before enabling health-data storage. Use Verify email above.","b")}}
+async function authCall(path,email,password){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})});let d={};try{d=await r.json()}catch(e){}return{ok:r.ok,detail:typeof d.detail==="string"?d.detail:""}}
+document.getElementById("li").onclick=async()=>{const r=await authCall("/auth/login",aem.value,apw.value);apw.value="";if(r.ok)showApp();else amsg.textContent=r.detail||"Login failed."};
+document.getElementById("rg").onclick=async()=>{const r=await authCall("/auth/register",aem.value,apw.value);if(!r.ok){amsg.textContent=r.detail||"Registration failed.";return}const l=await authCall("/auth/login",aem.value,apw.value);apw.value="";if(l.ok)showApp();else amsg.textContent=l.detail||"Registered. Please log in."};
+document.getElementById("fp").onclick=async()=>{const email=aem.value.trim();if(!email){amsg.textContent="Enter your email first.";return}await fetch("/auth/forgot-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email})});amsg.textContent="If the account exists, reset instructions will be sent."};
+ve.onclick=async()=>{const r=await fetch("/auth/verification/resend",{method:"POST"});amsg.textContent=r.ok?"Verification email sent.": "Could not send verification email."};
+lo.onclick=async()=>{await fetch("/auth/logout",{method:"POST"});showAuth("Logged out.")};
+apw.addEventListener("keydown",e=>{if(e.key==="Enter")document.getElementById("li").click()});
+(async()=>{const params=new URLSearchParams(location.search);const verify=params.get("verify"),reset=params.get("reset");if(verify){const r=await fetch("/auth/verify-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:verify})});history.replaceState(null,"",location.pathname);showAuth(r.ok?"Email verified. Please log in.":"Verification link is invalid or expired.");return}if(reset){const pw=prompt("Enter your new password (minimum 10 characters):");if(pw){const r=await fetch("/auth/reset-password",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:reset,new_password:pw})});history.replaceState(null,"",location.pathname);showAuth(r.ok?"Password reset. Please log in.":"Reset link expired or password not accepted.")}else{history.replaceState(null,"",location.pathname);showAuth("Password reset cancelled.")}return}const r=await fetch("/auth/me");if(r.ok)showApp();else showAuth("")})();
+</script><script src="mydata.js"></script></body></html>

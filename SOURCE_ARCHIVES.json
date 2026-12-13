@@ -1,0 +1,12 @@
+{
+  "core_source_zip": {
+    "filename": "neuronox_week1_step4_7.zip",
+    "sha256": "4f2e12791e3a134b933c82066a347ffc62a3f09a9a29a8f574eed0f093d5cbdd",
+    "size_bytes": 133745
+  },
+  "knowledge_source_zip": {
+    "filename": "neuronox-knowledge(1).zip",
+    "sha256": "e05a62317c9bfbdf4d3c78dc0a9bedccb32440e3019883d2a0aef0dcc9378473",
+    "size_bytes": 213854
+  }
+}

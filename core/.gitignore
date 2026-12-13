@@ -1,0 +1,18 @@
+# Neuronox local secrets and health data
+.env
+.env.*
+!.env.example
+neuronox-keyring.json
+*keyring*.json
+*.sqlite
+*.sqlite3
+*.db
+logs.jsonl
+*.nxb
+__pycache__/
+*.py[cod]
+index.npy
+chunks.json
+
+# Large downloaded source archives and extracted data
+knowledge/downloads/

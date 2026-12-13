@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "catalogue_note": "This is a source-discovery catalogue, not a statement that every item is licensed for AI ingestion. Download, storage, commercial use and LLM/RAG ingestion are separate rights checks. Profession taxonomy is maintained separately in profession_taxonomy.json; link-only resources are not ingestion approvals.",
+  "country_packs": [
+    {
+      "country": "United States",
+      "country_code": "US",
+      "curriculum": "Foundational biomedical sciences; map to Indian MBBS competencies where relevant",
+      "resources": [
+        {
+          "id": "us-openstax-anatomy-physiology-2e",
+          "title": "Anatomy and Physiology 2e",
+          "publisher": "OpenStax, Rice University",
+          "subject": "Anatomy; Physiology; foundational clinical sciences",
+          "url": "https://openstax.org/books/anatomy-and-physiology/pages/preface",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "CC BY 4.0 is stated for the book text, with separate reuse conditions for some components",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "The book's own reuse notice expressly says it may not be ingested into LLMs or generative-AI offerings without prior written permission. Obtain written permission before adding the file to the AI knowledge corpus.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-openstax-biology-2e",
+          "title": "Biology 2e",
+          "publisher": "OpenStax, Rice University",
+          "subject": "Cell biology; genetics; foundational biology",
+          "url": "https://openstax.org/books/biology-2e/pages/preface",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "verify exact title-level reuse and AI-ingestion terms",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Do not infer AI-ingestion permission from free access or a general OpenStax licence page.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-openstax-microbiology",
+          "title": "Microbiology",
+          "publisher": "OpenStax, Rice University",
+          "subject": "Microbiology; infection and immunity foundations",
+          "url": "https://openstax.org/books/microbiology/pages/preface",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "verify exact title-level reuse and AI-ingestion terms",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Title-level permissions and third-party figures must be checked before ingestion.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-openstax-chemistry-2e",
+          "title": "Chemistry 2e",
+          "publisher": "OpenStax, Rice University",
+          "subject": "General and organic chemistry foundations for biochemistry",
+          "url": "https://openstax.org/books/chemistry-2e/pages/preface",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "verify exact title-level reuse and AI-ingestion terms",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Title-level permissions and third-party components must be checked before ingestion.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-ncbi-bookshelf",
+          "title": "NCBI Bookshelf biomedical books and reports (title-by-title review)",
+          "publisher": "U.S. National Library of Medicine / NCBI",
+          "subject": "Biomedical textbooks, clinical methods, health reports and reference works",
+          "url": "https://www.ncbi.nlm.nih.gov/books/",
+          "format": [
+            "web",
+            "selected downloadable files"
+          ],
+          "licence": "varies by title; some U.S. government publications are public domain; others remain copyrighted",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "NCBI says copyright and licence statements must be checked for each book. Automated bulk retrieval is restricted to its designated Open Access subset services; do not crawl the site.",
+          "clinical_review": "title_and_clinician_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-pmc-open-access-subset",
+          "title": "PubMed Central Open Access Subset (research articles; not textbooks)",
+          "publisher": "U.S. National Library of Medicine / NCBI",
+          "subject": "Biomedical and life-science research evidence; article-level licensing",
+          "url": "https://pmc.ncbi.nlm.nih.gov/tools/openftlist/",
+          "format": [
+            "XML",
+            "BioC",
+            "JSON via approved services"
+          ],
+          "licence": "Creative Commons or similar; terms vary per article",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Only the Open Access Subset is eligible for programmatic retrieval, using approved PMC services. Check each article's machine-readable licence before reuse or AI ingestion.",
+          "clinical_review": "evidence_quality_and_clinician_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "usda-fooddata-central-foundation-foods-2026-10",
+          "title": "FoodData Central - Foundation Foods (October 2026 release)",
+          "publisher": "U.S. Department of Agriculture, Agricultural Research Service",
+          "subject": "Food composition and nutrient data; supplementary reference for nutrition science, not an India food-table substitute",
+          "url": "https://fdc.nal.usda.gov/download-datasets/",
+          "download_url": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_foundation_food_csv_2026-10-29.zip",
+          "format": [
+            "CSV ZIP"
+          ],
+          "licence": "CC0 1.0 Universal; public domain",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "granted",
+          "commercial_use": "granted",
+          "reason": "USDA states that FoodData Central data are public domain under CC0 and may be used without permission; attribute USDA. A separate nutrition-dataset importer and clinical review are still required.",
+          "clinical_review": "dietitian_review_required_before_patient_guidance",
+          "source_version_check": "release_date_and_checksum_required"
+        },
+        {
+          "id": "us-ophthobook",
+          "title": "OphthoBook - introductory ophthalmology textbook",
+          "publisher": "Timothy Root, MD",
+          "subject": "Ophthalmology; eye examination; ocular anatomy; glaucoma; retina; eye infections; neuro-ophthalmology; paediatric ophthalmology; trauma; optics; cataract",
+          "url": "https://timroot.com/ophthobook/",
+          "download_url": "https://timroot.com/stuff/OphthoBook.pdf",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "Free PDF download offered by author; explicit reuse/AI-ingestion licence not found in reviewed page",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Free download is confirmed, but copyright and commercial AI/RAG permissions are not explicit; keep link-only pending author permission.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        },
+        {
+          "id": "us-webvision-retina",
+          "title": "Webvision: The Organization of the Retina and Visual System",
+          "publisher": "University of Utah Health Sciences Center / NCBI Bookshelf",
+          "subject": "Ophthalmology; retina; visual system; ocular anatomy and physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK11530/",
+          "format": [
+            "web",
+            "PDF"
+          ],
+          "licence": "CC BY-NC 4.0 for chapter content; individual author rights apply; commercial applications require permission",
+          "download_status": "not_downloaded",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Publisher permits non-commercial academic reuse with attribution; commercial Neuronox ingestion requires permission.",
+          "clinical_review": "pending",
+          "source_version_check": "required"
+        }
+      ]
+    },
+    {
+      "country": "India",
+      "country_code": "IN",
+      "curriculum": "NMC Competency Based Medical Education Curriculum 2024; applicable from MBBS batch 2024-25",
+      "resources": [
+        {
+          "id": "in-nmc-cbme-2024",
+          "title": "Revised Competency Based Medical Education Curriculum 2024 (Volumes I-III)",
+          "publisher": "National Medical Commission, Undergraduate Medical Education Board",
+          "subject": "All MBBS phases and departments; competencies and teaching elements",
+          "url": "https://www.nmc.org.in/wp-content/uploads/2026/02/12bCompetencyBasedMedicalEducationCBMECurriculum12092024.pdf",
+          "format": [
+            "PDF"
+          ],
+          "licence": "copyright/reuse terms require verification",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Use as the authoritative curriculum map. Obtain written permission or confirm a licence covering electronic storage and AI ingestion before copying the PDF or its contents into the product corpus.",
+          "clinical_review": "curriculum_mapping_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-ugc-home-science-locf-2020",
+          "title": "Learning Outcomes-Based Curriculum Framework: Undergraduate Home Science (2020)",
+          "publisher": "University Grants Commission, India",
+          "subject": "Dietetics; therapeutic diets; medical nutrition therapy; food and nutrition; diet counselling",
+          "url": "https://www.ugc.gov.in/pdfnews/0794736_LOCF-Home-Science-Final-Report.pdf",
+          "format": [
+            "PDF"
+          ],
+          "licence": "reuse and AI-ingestion rights not established",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Useful curriculum map, but public availability is not sufficient evidence of commercial AI-ingestion rights.",
+          "clinical_review": "dietitian_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-ignou-bpvc-101-food-science",
+          "title": "BPVC-101 Food Science and Food Safety",
+          "publisher": "Indira Gandhi National Open University (IGNOU), eGyanKosh",
+          "subject": "Food fundamentals; food assimilation and disorders; nutrition and quality; food safety",
+          "url": "https://egyankosh.ac.in/handle/123456789/107477",
+          "format": [
+            "repository items/PDF"
+          ],
+          "licence": "item-level reuse and AI-ingestion terms need verification",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Repository access does not itself establish permission to copy or ingest every deposited work.",
+          "clinical_review": "dietitian_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-ignou-concept-of-nutrition-2025",
+          "title": "Unit 1: The Concept of Nutrition",
+          "publisher": "Indira Gandhi National Open University (IGNOU), eGyanKosh",
+          "subject": "Nutrition foundations",
+          "url": "https://egyankosh.ac.in/handle/123456789/118006",
+          "format": [
+            "PDF"
+          ],
+          "licence": "item-level reuse and AI-ingestion terms need verification",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "unknown",
+          "commercial_use": "unknown",
+          "reason": "Check the exact item rights and contributor permissions before ingestion.",
+          "clinical_review": "dietitian_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-icmr-nin-dgi-2024",
+          "title": "Dietary Guidelines for Indians 2024",
+          "publisher": "ICMR-National Institute of Nutrition",
+          "subject": "India-specific dietary guidance across life stages and food groups",
+          "url": "https://nin.res.in/dietaryguidelines/pdfjs/locale/DGI_2024.pdf",
+          "format": [
+            "PDF"
+          ],
+          "licence": "personal-use reproduction only; product electronic storage/reproduction requires prior written permission",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "The book expressly prohibits electronic storage or reproduction for creating a product without prior written NIN permission.",
+          "clinical_review": "dietitian_and_clinician_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-icmr-nin-ifct-2017",
+          "title": "Indian Food Composition Tables 2017",
+          "publisher": "ICMR-National Institute of Nutrition",
+          "subject": "Indian food composition and nutrient values",
+          "url": "https://nin.res.in/",
+          "format": [
+            "PDF/official publication page"
+          ],
+          "licence": "publication available; AI-ingestion and commercial reuse permission not established",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Do not scrape or ingest the tables until NIN confirms the rights in writing. Consider licensing the dataset or building an original dietitian-reviewed food dataset.",
+          "clinical_review": "dietitian_and_nutrition_scientist_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-icmr-nin-rda-ear-2020",
+          "title": "Nutrient Requirements for Indians: RDA and EAR 2020",
+          "publisher": "ICMR-National Institute of Nutrition",
+          "subject": "Nutrient requirements and recommended dietary allowances",
+          "url": "https://www.nin.res.in/RDA_Full_Report_2024.html",
+          "format": [
+            "official publication page"
+          ],
+          "licence": "publication available; AI-ingestion and commercial reuse permission not established",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Confirm rights with NIN before electronic product storage or AI ingestion.",
+          "clinical_review": "dietitian_and_nutrition_scientist_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-ncahp-nutrition-dietetics-curriculum-2025",
+          "title": "NCAHP-approved Nutrition and Dietetics curriculum notice (24 April 2025)",
+          "publisher": "National Commission for Allied and Healthcare Professions, Ministry of Health and Family Welfare",
+          "subject": "Professional curriculum framework for Nutrition and Dietetics; adoption 2025-26 and mandatory implementation 2026-27",
+          "url": "https://psahc.in/assets/pdf/Notice%20dated%2024%20Apr%202025.pdf",
+          "format": [
+            "PDF notice; detailed curriculum documents to be sourced separately"
+          ],
+          "licence": "reuse and AI-ingestion rights not established",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Official notice confirms NCAHP approved Nutrition and Dietetics curriculum and the stated implementation timeline. It is a curriculum authority source, not a clinical treatment protocol. Obtain reuse permission before storing the notice or detailed curriculum in the product corpus.",
+          "clinical_review": "registered_dietitian_and_academic_review_required",
+          "source_version_check": "required"
+        },
+        {
+          "id": "in-ncahp-act-2021-nutrition-science-professional",
+          "title": "National Commission for Allied and Healthcare Professions Act 2021 - Nutrition Science Professional schedule",
+          "publisher": "Ministry of Health and Family Welfare, Government of India",
+          "subject": "Regulatory definition and scope for Dietician and Nutritionist under Nutrition Science Professional category",
+          "url": "https://www.mohfw.gov.in/sites/default/files/NCAHP%20Act_1.pdf",
+          "format": [
+            "PDF"
+          ],
+          "licence": "government legal text; product AI-ingestion rights to be verified",
+          "download_status": "metadata_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Use as a regulatory reference; confirm permitted electronic storage and AI-ingestion rights before copying the Act into the product corpus.",
+          "clinical_review": "legal_and_regulatory_review_required",
+          "source_version_check": "check amendments_and_rules"
+        },
+        {
+          "id": "in-ida-registered-dietitian-pathway",
+          "title": "Indian Dietetic Association - Registered Dietitian examination eligibility and pathway",
+          "publisher": "Indian Dietetic Association, Registered Dietitian Board",
+          "subject": "Education, supervised internship and Registered Dietitian examination pathway",
+          "url": "https://idaindia.com/who-is-rd/",
+          "format": [
+            "web pages"
+          ],
+          "licence": "website content reuse rights not established",
+          "download_status": "link_only",
+          "ai_ingestion_permission": "permission_required",
+          "commercial_use": "permission_required",
+          "reason": "Use as a link/reference for pathway discovery. Distinguish the IDA Registered Dietitian credential from statutory NCAHP registration; verify current eligibility and recognised internship requirements with IDA.",
+          "clinical_review": "professional_body_and_regulatory_review_required",
+          "source_version_check": "check_current_exam_rules"
+        }
+      ]
+    }
+  ],
+  "india_mbbs_subject_map": {
+    "source_id": "in-nmc-cbme-2024",
+    "phases": [
+      {
+        "phase": "Phase 1",
+        "duration_months": 12,
+        "subjects": [
+          "Anatomy",
+          "Physiology",
+          "Biochemistry",
+          "Introduction to Community Medicine",
+          "Early Clinical Exposure",
+          "AETCOM",
+          "Family Adoption Programme"
+        ]
+      },
+      {
+        "phase": "Phase 2",
+        "duration_months": 12,
+        "subjects": [
+          "Pathology",
+          "Microbiology",
+          "Pharmacology",
+          "Community Medicine",
+          "Forensic Medicine and Toxicology",
+          "Introduction to Clinical Subjects",
+          "Clinical Postings",
+          "AETCOM"
+        ]
+      },
+      {
+        "phase": "Phase 3 Part 1",
+        "duration_months": 12,
+        "subjects": [
+          "Community Medicine",
+          "Forensic Medicine and Toxicology",
+          "Medicine and Allied",
+          "Surgery and Allied",
+          "Paediatrics",
+          "Obstetrics and Gynaecology",
+          "Otorhinolaryngology (ENT)",
+          "Ophthalmology",
+          "Clinical Postings",
+          "AETCOM"
+        ]
+      },
+      {
+        "phase": "Phase 3 Part 2",
+        "duration_months": 18,
+        "subjects": [
+          "General Medicine",
+          "Dermatology",
+          "Psychiatry",
+          "Paediatrics",
+          "General Surgery",
+          "Orthopaedics",
+          "Radiodiagnosis",
+          "Anaesthesiology",
+          "Obstetrics and Gynaecology",
+          "Clinical Postings",
+          "AETCOM"
+        ]
+      }
+    ],
+    "note": "This is a curriculum navigation taxonomy, not a substitute for the official NMC competency document or a clinical practice guideline. Verify current amendments before release."
+  },
+  "india_dietetics_subject_map": {
+    "curriculum_sources": [
+      "in-ugc-home-science-locf-2020",
+      "in-ignou-bpvc-101-food-science",
+      "in-ignou-concept-of-nutrition-2025"
+    ],
+    "subjects": [
+      "Fundamentals of Human Nutrition",
+      "Food Science and Food Safety",
+      "Food Chemistry and Food Microbiology",
+      "Nutritional Biochemistry",
+      "Life-Cycle Nutrition",
+      "Nutrition Assessment",
+      "Community and Public Health Nutrition",
+      "Dietetics and Diet Counselling",
+      "Therapeutic Diets",
+      "Medical Nutrition Therapy",
+      "Hospital Food Service Management",
+      "Clinical Nutrition",
+      "Food Service and Menu Planning",
+      "Research Methods and Nutrition Epidemiology",
+      "Professional Ethics and Supervised Clinical Practice"
+    ],
+    "note": "This is a Neuronox subject taxonomy assembled from referenced curriculum materials; it is not a single national statutory dietitian syllabus. Have an Indian registered dietitian/nutrition academic validate it. NCAHP's 24 April 2025 notice approves a Nutrition and Dietetics curriculum for adoption in 2025-26 and mandatory implementation from 2026-27. The IDA Registered Dietitian examination/credential is a separate professional-body pathway; do not present it as identical to statutory NCAHP registration. Verify the current NCAHP registration rules and recognised qualifications before representing anyone as registered.",
+    "profession_regulatory_sources": [
+      "in-ncahp-nutrition-dietetics-curriculum-2025",
+      "in-ncahp-act-2021-nutrition-science-professional",
+      "in-ida-registered-dietitian-pathway"
+    ]
+  }
+}
