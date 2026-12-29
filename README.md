@@ -1,18 +1,16 @@
 # Neuronox Complete — Core + Medical Knowledge Library
 
-This is a combined delivery of the two supplied repositories. The components remain separate so they can be tested and versioned independently.
+This repository contains two separately maintained components:
 
-## Folder map
-
-- `core/` — application, safety, patient consent/memory, local RAG and model providers.
-- `knowledge/` — licence-gated medical source registry, country/profession taxonomy, ingestion pipeline and read-only search API.
-- `INTEGRATION_STATUS.md` — exact integration status and known limitations.
+- `core/` — application, authentication, consented patient context, safety, model provider and local RAG.
+- `knowledge/` — source catalogue, licence and clinical-review gates, ingestion, page-level citations and read-only REST API.
+- `INTEGRATION_STATUS.md` — current integration state and known limitations.
 
 ## Quick start
 
-Use Python 3.11 or 3.12. Follow the component README files carefully. Core requires an encryption keyring and environment variables before starting. Knowledge can be installed separately with `pip install -e knowledge` (or from inside `knowledge/`, `pip install -e .`).
+Use Python 3.11 or 3.12. Follow each component README. Core requires its encryption keyring and environment configuration. Knowledge is installed separately with `pip install -e .` from `knowledge/`.
 
-### Start the Knowledge API (PowerShell)
+### Start Knowledge API
 
 ```powershell
 cd knowledge
@@ -21,11 +19,13 @@ neuronox-kb init
 neuronox-kb serve
 ```
 
-### Start Core (second terminal)
+### Start Core
 
-Follow `core/README.md` for keyring generation, environment variables, dependencies, Ollama setup and `uvicorn app:app --port 8000`.
+In a second terminal, follow `core/README.md` for keyring, dependencies, model provider and startup configuration.
 
-**Note:** the Core chat endpoint is not yet connected to the Knowledge API. They are bundled together, but the two retrieval pipelines are still separate. See `INTEGRATION_STATUS.md`.
+To enable the Knowledge API adapter, set `NEURONOX_KNOWLEDGE_API_URL` to the private/local Knowledge API base URL (for example `http://127.0.0.1:8780`). If it is unset, Core uses its local hash-verified RAG index. If the API errors or returns no documents, Core currently falls back to local RAG. This adapter path has unit-level coverage, but the repository does **not** yet contain a complete end-to-end Core chat → Knowledge API → rendered citation test. See `INTEGRATION_STATUS.md`.
+
+The Knowledge API is unauthenticated and must remain bound to localhost or a trusted private network; do not expose it publicly.
 
 ## Tests
 
@@ -38,33 +38,24 @@ python -m unittest discover -s tests -t . -v
 Knowledge:
 ```bash
 cd knowledge
-python -m unittest discover -s tests -v
+PYTHONPATH=src python -m unittest discover -s tests -v
 ```
 
-Knowledge's `pytest` suite is an optional additional check if pytest is installed.
+The committed `TEST_RESULTS.md` is a historical result, not a claim that tests were rerun on every later commit. Run both suites on the current branch before release.
 
-## Product vision
+## Product scope and safety
 
-Neuronox is designed as a governed medical guidance and care-navigation assistant for patients who cannot immediately reach a doctor. It should help people understand health information, prepare for care and navigate to qualified professionals. It augments clinicians and must not replace them, diagnose by authority, prescribe medicines or provide unsupervised treatment.
+Neuronox's first MVP is an India-first Medical Guide for health-term/report education, consultation preparation and safe escalation. It should augment clinicians, not replace them. Diagnosis, prescriptions, medicine dosing and therapeutic diets remain outside the MVP until separate evidence, governance and qualified clinical workflows exist.
 
-The recommended first MVP is an India-first **Medical Guide** focused on report and term education, consultation preparation and safe escalation. It should use only permissioned, clinically reviewed sources and return page-level citations. Diagnosis, prescriptions and therapeutic diets remain outside the MVP until separate evidence, governance and clinical workflows are established.
+Only sources that pass the Knowledge component's source, licence, AI-ingestion and clinical-review gates can be retrieved. The current catalogue status is documented in `INTEGRATION_STATUS.md`; do not assume that candidate sources are approved or that a non-empty codebase means a populated medical knowledge base.
 
-Country-specific knowledge, emergency pathways and professional roles should be maintained as independent packs rather than copied assumptions. The detailed build sequence is in `MVP_IMPLEMENTATION_PLAN.md`; the existing feature goals are in `core/NEURONOX_VISION_ROADMAP.md`.
+## Next engineering gates
 
-## What is implementable next
+1. Prove the Core ↔ Knowledge API path with a synthetic end-to-end test and citation assertions.
+2. Calibrate retrieval relevance separately for the Knowledge API's BM25 scores and Core's local embedding scores; these score scales must not be compared as if equivalent.
+3. Remove any inferred clinician-review metadata; display reviewer/date only when the Knowledge API supplies verified values.
+4. Approve and ingest a small, legally cleared India source set with qualified review.
+5. Add English, Hindi and Hinglish clinician-authored evaluation cases.
+6. Complete security, privacy, reliability and clinical validation before any public medical use.
 
-1. Connect Core chat to the Knowledge REST API and add a tested citation-validation layer.
-2. Register and ingest a small, legally cleared India source set.
-3. Add English, Hindi and Hinglish clinician-authored evaluation sets.
-4. Expand emergency/crisis escalation and abstention tests.
-5. Add a clinician review workflow for approved responses.
-6. Run a limited controlled beta with qualified clinicians and no unsupported public medical claims.
-
-The current repository is a strong prototype foundation, but source documents are not yet bundled or verified. The Core and Knowledge APIs are also not yet connected. These are the highest-priority engineering and governance tasks before public medical use.
-
-## Implemented integration addons
-
-- Core can retrieve evidence from the governed Knowledge REST API through `NEURONOX_KNOWLEDGE_API_URL` and fall back to the local verified RAG index.
-- The Knowledge API remains restricted to sources that are approved, ingested, licensed and clinically reviewed.
-- Chat responses now expose conservative lexical citation-grounding metadata alongside source and provenance details.
-- The existing licence-gated downloader preserves checksums, licence snapshots, provenance JSON and refuses overwrite or unapproved downloads.
+Never use real patient data in this prototype and never claim clinical validation without documented qualified evaluation.
